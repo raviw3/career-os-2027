@@ -88,10 +88,11 @@ export const GeneratedComponent = ({ userId, onSignOut }: { userId: string; onSi
     if (!loaded) return;
     const payload = { done, projectDone, notes, logs, reflection, day };
     localStorage.setItem("career-os-2027-" + userId, JSON.stringify(payload));
-    if (!cloudReady || !supabase) return;
+    const client = supabase;
+    if (!cloudReady || !client) return;
     setSyncStatus("Saving changes…");
     const id = window.setTimeout(async () => {
-      const { error } = await supabase.from("career_os_state").upsert(
+      const { error } = await client.from("career_os_state").upsert(
         { user_id: userId, state: payload, updated_at: new Date().toISOString() },
         { onConflict: "user_id" }
       );
