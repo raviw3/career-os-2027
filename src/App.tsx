@@ -20,7 +20,7 @@ export default function App() {
     event.preventDefault();if(!supabase)return;setBusy(true);setMessage("");
     try{
       if(mode==="signup"){
-        const {data,error}=await supabase.auth.signUp({email:email.trim(),password});
+        const {data,error}=await supabase.auth.signUp({email:email.trim(),password,options:{emailRedirectTo:"https://raviw3.github.io/career-os-2027/"}});
         if(error)throw error;
         setMessage(data.session?"Account created. You are signed in.":"Account created. Check your email to confirm the address, then sign in.");
       }else{
