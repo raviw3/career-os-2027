@@ -26,3 +26,8 @@ npm run dev
 ```
 
 With email confirmation enabled in Supabase, verify your email before signing in. Use the same account on each device to access the same record.
+
+
+## Deployment verification
+
+The latest GitHub Actions run is triggered by commits to `main`. When the Supabase repository secrets are configured, the build injects the project URL and publishable key as Vite build-time environment variables. The app does not use a service-role key.
